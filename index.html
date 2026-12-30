@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁(˶˃ ᵕ ˂˶)🎂♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #clock {
+            position: relative;
+            width: min(100vw, calc(100vh*16/9));
+            aspect-ratio: 16/9;
+            container-type: inline-size;
+        }
+
+        #clock img {
+            position: absolute;
+        }
+
+        #cake,
+        #bg,
+        #jam,
+        #hat,
+        #stb,
+        #kira {
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+
+        #cakebox {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #hour {
+            width: calc(56 / 1280 * 100%);
+            height: calc(216 / 720 * 100%);
+            left: calc(610 / 1280 * 100%);
+            top: calc(290 / 720 * 100%);
+        }
+
+        #min {
+            width: calc(56 / 1280 * 100%);
+            height: calc(216 / 720 * 100%);
+            left: calc(610 / 1280 * 100%);
+            top: calc(290 / 720 * 100%);
+        }
+
+        #sec {
+            width: calc(56 / 1280 * 100%);
+            height: calc(216 / 720 * 100%);
+            left: calc(610 / 1280 * 100%);
+            top: calc(290 / 720 * 100%);
+        }
+
+        #ribbon {
+            width: calc(112 / 1280 * 100%);
+            height: calc(84 / 720 * 100%);
+            left: calc(582 / 1280 * 100%);
+            top: calc(356 / 720 * 100%);
+        }
+
+        .w-cake,
+        .w-hat,
+        .w-jam,
+        .w-stb,
+        .clip,
+        .round,
+        #boardbg,
+        .w-gift {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-1.5%);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes sway {
+            from {
+                transform: rotate(-5deg);
+            }
+
+            to {
+                transform: rotate(5deg);
+            }
+        }
+
+        @keyframes floatTurn {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-2%) rotate(3deg);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-30%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fromRight {
+            from {
+                transform: translateX(30%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fromLeft {
+            from {
+                transform: translateX(-30%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes orbit {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.25;
+            }
+        }
+
+        @keyframes hop {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            30% {
+                transform: translateY(-15%) rotate(-12deg);
+            }
+
+            60% {
+                transform: translateY(0) rotate(8deg);
+            }
+        }
+
+        @keyframes drop {
+            from {
+                transform: translateY(-50%);
+                opacity: 0;
+            }
+
+            70% {
+                transform: translateY(6%);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes erase {
+            0% {
+                left: 23%;
+                top: 28%;
+                transform: translate(-50%, -50%) rotate(-20deg);
+                opacity: 0;
+            }
+
+            12% {
+                left: 16%;
+                top: 42%;
+                transform: translate(-50%, -50%) rotate(-25deg);
+                opacity: 1;
+            }
+
+            25% {
+                left: 19%;
+                top: 52%;
+                transform: translate(-50%, -50%) rotate(10deg);
+                opacity: 1;
+            }
+
+            40% {
+                left: 40%;
+                top: 51%;
+                transform: translate(-50%, -50%) rotate(-5deg);
+                opacity: 1;
+            }
+
+            55% {
+                left: 57%;
+                top: 42%;
+                transform: translate(-50%, -50%) rotate(-8deg);
+                opacity: 1;
+            }
+
+            65% {
+                left: 60%;
+                top: 50%;
+                transform: translate(-50%, -50%) rotate(0deg);
+                opacity: 1;
+            }
+
+            75% {
+                left: 59%;
+                top: 63%;
+                transform: translate(-50%, -50%) rotate(-15deg);
+                opacity: 1;
+            }
+
+            88% {
+                left: 68%;
+                top: 69%;
+                transform: translate(-50%, -50%) rotate(5deg);
+                opacity: 1;
+            }
+
+            100% {
+                left: 86%;
+                top: 67%;
+                transform: translate(-50%, -50%) rotate(0deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeNum {
+            0% {
+                opacity: 1;
+            }
+
+            45%,
+            65% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes giftboth {
+            0% {
+                transform: translateY(0) rotate(-4.5deg);
+            }
+
+            25% {
+                transform: translateY(-3%) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-4%) rotate(4.5deg);
+            }
+
+            75% {
+                transform: translateY(-1%) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(0) rotate(-4.5deg);
+            }
+        }
+
+        @keyframes giftrise {
+            from {
+                transform: translateY(60%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #hat {
+            animation: sway 1.6s ease-in-out infinite alternate;
+            transform-origin: 78.9% 27.4%;
+        }
+
+        #jam {
+            animation: floatTurn 5s ease-in-out infinite;
+            transform-origin: 14.5% 73%;
+        }
+
+        #stb {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        #cakebox {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .w-cake {
+            animation: rise 1s ease-out 0.2s both;
+        }
+
+        .w-stb {
+            animation: fall 0.9s ease-out 1.3s both;
+        }
+
+        .w-hat {
+            animation: fromRight 0.8s ease-out 2.5s both;
+        }
+
+        .w-jam {
+            animation: fromLeft 0.8s ease-out 2.3s both;
+        }
+
+        .w-gift {
+            animation: giftrise 0.85s ease-out 3.1s both;
+        }
+
+        .clip {
+            clip-path: inset(3.6% 2.03%);
+        }
+
+        .round {
+            animation: orbit 60s linear infinite;
+            transform-origin: 50% 55.14%;
+        }
+
+        #kira {
+            animation: twinkle 1.5s ease-in-out infinite alternate;
+        }
+
+        #board {
+            position: absolute;
+            left: calc(759 / 1280 * 100%);
+            top: calc(498 / 720 * 100%);
+            width: calc(222 / 1280 * 100%);
+            aspect-ratio: 240 / 156;
+            animation: drop 0.7s ease-out 2.9s both;
+        }
+
+        #btext {
+            position: absolute;
+            left: 9%;
+            top: 12%;
+            width: 82%;
+            height: 62%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Darumadrop One', sans-serif;
+            line-height: 1;
+        }
+
+        #btime {
+            display: flex;
+            align-items: baseline;
+            color: #F3E27A;
+            font-size: calc(42 / 1280 * 100cqw);
+        }
+
+        #bnow {
+            color: #fff;
+            font-size: calc(17 / 1280 * 100cqw);
+            align-self: flex-start;
+            margin-left: 8%;
+            transform: rotate(-6deg);
+        }
+
+        .bcol {
+            color: #F6A95E;
+            animation: blink 1s steps(1) infinite;
+        }
+
+        .bsec {
+            font-size: 0.5em;
+        }
+
+        #doodle {
+            left: 76.7%;
+            top: 17.9%;
+            width: 10.8%;
+            animation: hop 1.6s ease-in-out infinite;
+            transform-origin: 50% 100%;
+        }
+
+        #eraser {
+            left: 23%;
+            top: 28%;
+            width: 18%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        #gift {
+            left: calc(1041 / 1280 * 100%);
+            top: calc(320 / 720 * 100%);
+            width: calc(190 / 1280 * 100%);
+            animation: giftboth 6s ease-in-out infinite;
+            transform-origin: 50% 12%;
+        }
+
+        #board.erasing #eraser {
+            animation: erase 1.7s linear;
+        }
+
+        #board.erasing #bm {
+            animation: fadeNum 1.7s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="clock">
+        <img id="bg" src="./images/bg.png" alt="背景">
+        <div class="clip">
+            <div class="round"><img id="kira" src="./images/sparkles.png" alt="閃光"></div>
+        </div>
+        <div class="w-gift">
+            <img id="gift" src="images/gift-balloons.svg" alt="禮物">
+        </div>
+        <div class="w-jam"><img id="jam" src="./images/jam.png" alt="果醬">
+        </div>
+        <div class="w-hat">
+            <img id="hat" src="./images/hat.png" alt="帽">
+        </div>
+        <div class="w-cake">
+            <div id="cakebox">
+                <img id="cake" src="./images/cake.png" alt="蛋糕">
+                <div class="w-stb"><img id="stb" src="./images/berries.png" alt="草莓"></div>
+                <img id="hour" src="./images/hour-fork.svg" alt="時針">
+                <img id="min" src="./images/minute-knife.svg" alt="分針">
+                <img id="sec" src="./images/second-spoon.svg" alt="秒針">
+                <img id="ribbon" src="./images/bow.svg" alt="軸">
+            </div>
+        </div>
+        <div id="board">
+            <img id="boardbg" src="./images/board.svg" alt="黑板">
+            <div id="btext">
+                <div id="bnow">Now</div>
+                <div id="btime">
+                    <span id="bh">00</span>
+                    <span class="bcol">:</span>
+                    <span id="bm">00</span>
+                    <span class="bcol bsec">:</span>
+                    <span id="bs" class="bsec">00</span>
+                </div>
+            </div>
+            <img id="doodle" src="./images/doodle.svg" alt="莓兒">
+            <img id="eraser" src="./images/eraser.svg" alt="板擦">
+        </div>
+    </div>
+    <script>
+
+        const hh = document.getElementById('hour');
+        const mm = document.getElementById('min');
+        const ss = document.getElementById('sec');
+
+        const th = document.getElementById('bh');
+        const tm = document.getElementById('bm');
+        const ts = document.getElementById('bs');
+
+        const bd = document.getElementById('board')
+
+        let lastM = -1
+
+
+        function tick() {
+            const now = new Date();
+            const h = now.getHours();
+            const m = now.getMinutes();
+            const s = now.getSeconds();
+            const secDeg = s * 6;
+            const minDeg = m * 6;
+            const hourDeg = (h % 12) * 30 + m * 0.5;
+            ss.style.transform = `rotate(${secDeg}deg)`
+            mm.style.transform = `rotate(${minDeg}deg)`
+            hh.style.transform = `rotate(${hourDeg}deg)`
+
+            ts.textContent = String(s).padStart(2, '0');
+            th.textContent = String(h).padStart(2, '0');
+
+            if (m !== lastM) {
+                bd.classList.add('erasing')
+                setTimeout(() => { bd.classList.remove('erasing') }, 1700)
+                lastM = m
+                setTimeout(() => { tm.textContent = String(m).padStart(2, '0') }, 900)
+            }
+        }
+
+        tick();
+        setInterval(tick, 1000)
+    </script>
+</body>
+
+</html>
